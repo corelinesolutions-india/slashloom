@@ -249,23 +249,23 @@
             parts.push("any character " + (e === "P" ? "without" : "with") + " the Unicode property " + prop);
             i = close === -1 ? pattern.length : close + 1;
             continue;
-          } else parts.push(describeChar(e));
+          } else parts.push(e === " " ? "space" : q(e));
           i += 2;
           continue;
         }
         var c = pattern[i];
         if (pattern[i + 1] === "-" && pattern[i + 2] !== "]" && i + 2 < pattern.length) {
-          parts.push("any character from " + q(c) + " to " + q(pattern[i + 2]));
+          parts.push(q(c) + " to " + q(pattern[i + 2]));
           i += 3;
           continue;
         }
-        parts.push(describeChar(c));
+        parts.push(c === " " ? "space" : q(c));
         i++;
       }
       var closed = pattern[i] === "]";
       if (closed) i++;
       var list = parts.length ? parts.join(", ") : "nothing";
-      var explain = (negated ? "Any single character NOT in this set: " : "Any single character from this set: ") + list;
+      var explain = (negated ? "One character that is none of these: " : "One character that is one of these: ") + list;
       if (!closed) explain += " (the character class is not closed with " + q("]") + ")";
       push(start, i, "class", pattern.slice(start, i), explain);
       readQuantifier(groupStack.length);

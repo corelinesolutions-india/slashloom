@@ -391,7 +391,10 @@
     g.fillStyle = "#0B4F54"; g.font = '800 40px "Epilogue", sans-serif'; g.textAlign = "left";
     g.fillText("Slashloom", 88, 118);
     g.fillStyle = "#456064"; g.font = '500 24px "Be Vietnam Pro", sans-serif';
-    g.fillText("Pattern Reference Card", 300, 116);
+    var brandW = g.measureText("Slashloom").width;
+    g.fillStyle = "#D94E28"; g.fillRect(88 + brandW + 18, 96, 3, 26);
+    g.fillStyle = "#456064";
+    g.fillText("Pattern Reference Card", 88 + brandW + 34, 116);
 
     // pattern between coral slashes
     var pat = state.pattern || "(empty)";
